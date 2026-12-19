@@ -85,8 +85,12 @@ class TestOptionalIntegerMustBeFromStr:
             (True, "bool"),
         ],
     )
-    # Reason: Need Any to test various non-string types  # pylint: disable-next=line-too-long
-    def test_validate_with_non_string_raises_type_error(self, non_string_value: Any, expected_type_name: str) -> None:  # noqa: ANN401
+    # Reason: Need Any to test various non-string types
+    def test_validate_with_non_string_raises_type_error(
+        self,
+        non_string_value: Any,  # noqa: ANN401
+        expected_type_name: str,
+    ) -> None:
         """Test that validate raises ValueError for non-string input."""
         mock_converter = Mock()
         validator = OptionalIntegerMustBeFromStr(mock_converter)
@@ -96,7 +100,7 @@ class TestOptionalIntegerMustBeFromStr:
 
         error_message = str(exc_info.value)
         assert f"String required. Value is {non_string_value}" in error_message
-        assert f"Type is <class '{expected_type_name}'>" in error_message
+        assert f"Type is <class {expected_type_name!r}>" in error_message
         mock_converter.assert_not_called()
 
     def test_validate_with_none_returns_none(self) -> None:

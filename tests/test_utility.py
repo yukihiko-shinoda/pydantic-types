@@ -15,7 +15,7 @@ class TestUtility:
     @staticmethod
     @pytest.mark.parametrize(("argument", "expected"), [("", None), ("1,000", 1000)])
     def test_convert_string_to_int_or_none(argument: str, expected: int | None) -> None:
-        """Test following:
+        """Convert a string into an integer, or an empty string into None.
 
         - Method should return None when argument is empty string.
         - Method should return integer even if argument include comma.

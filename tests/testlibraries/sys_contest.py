@@ -25,7 +25,7 @@ class MockTypingModule(ModuleType):
     # Reason: Need Any to return any attribute type from the original module
     def __getattr__(self, name: str) -> Any:  # noqa: ANN401
         if name in self._blocked_attrs:
-            msg = f"cannot import name '{name}' from 'typing'"
+            msg = f"cannot import name {name!r} from 'typing'"
             raise ImportError(msg)
         return getattr(self._original_typing, name)
 
