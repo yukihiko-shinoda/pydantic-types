@@ -29,7 +29,8 @@ def validate_optional_string_type(value: Any) -> str | None:  # noqa: ANN401
 
     if not isinstance(value, str):
         msg = f"String required. Value is {value}. Type is {type(value)}."
-        # Reason: must be ValueError: Pydantic v2 only wraps ValueError into ValidationError; otherwise TypeError propagates to the caller uncaught by Pydantic
+        # Reason: must be ValueError: Pydantic v2 only wraps ValueError into ValidationError;
+        # otherwise TypeError propagates to the caller uncaught by Pydantic
         raise ValueError(msg)  # noqa: TRY004
 
     if value == "":
